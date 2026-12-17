@@ -33,7 +33,8 @@ Every answer has `ok`: when it is false the tool refused or could not answer, an
 
 [`evidence/SUMMARY.md`](evidence/SUMMARY.md) lists each figure CoordiBu's claims rest on (for example, 9 of 46 Kafka
 issues flagged by line against 35 by file), measured with the same core the app runs, with its date and its limits;
-[`evidence/results/`](evidence/results/) has every run. The scripts and paths they name (`eval/`, `core/`, `app/`,
+[`evidence/results/`](evidence/results/) has every run and [`evidence/review/`](evidence/review/) the
+line-by-line reviews. The scripts and paths they name (`eval/`, `core/`, `app/`,
 `docs/stages/`) are in CoordiBu's source repository, which is private; read access is available to the judges on
 request.
 
