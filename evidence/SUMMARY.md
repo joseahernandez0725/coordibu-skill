@@ -1,7 +1,7 @@
 # What CoordiBu's claims rest on
 
 One page for judges and for the submission: each claim, the number behind it, the day it was measured, how to repeat
-it, and what it does not show. The details of every run are in [`results/`](results/).
+it, and what it does not show. The details of every run are in [`results/`](results/) and the labelled reviews in [`review/`](review/).
 The measurements are on Apache Kafka (public Jira and GitHub) and, for Bitbucket, on atlassian-connect-express, with
 the same `core/` code the Forge app runs; both keep moving, so a later run can give other numbers.
 
@@ -10,12 +10,15 @@ Summary as of 2026-12-15:
 | Claim | Number | Measured | Run |
 |---|---|---|---|
 | Warning by line, not by file, flags far fewer Done items | **9 of 46** issues by line, against 35 of 46 by file | 2026-12-13 | `results/kafka-2026-12-13.md` |
+| Of those 9, how many changed what the issue promised, by a person | **1 of 9** (KAFKA-20998); the other 8 are refactors, renames or moves. Labelled by José with Claude as a second opinion, frozen with SHA-256 `6c6890b2…` | 2026-12-16 | `review/kafka-9.md` |
 | A line clash between two open pull requests is a real conflict | **108 of 116** pairs (93%) also conflict in `git merge-tree` | 2026-12-13 | `results/kafka-clash-2026-12-13-bases.md` |
 | Line clashes are few among pairs sharing a file | **116 of 1223** pairs | 2026-12-13 | same run |
 | Meaning clashes (one changes a declaration, the other adds uses) are rare and mostly real | **46 of 79800** pairs; about 9 of 12 read at random look real | 2026-12-13 | `results/kafka-meaning-2026-12-13.md` |
 | Before starting, CoordiBu names a right file | **46%** in its first 10, against 24% for the files changed most often | 2026-12-14 | `results/kafka-before-heldout-2026-12-14.md` |
 | On Bitbucket (no blame), the trace alone gives `git blame`'s lines when the later commits are a chain | **196 of 196** pairs; 745 of 833 in all, 11 with another warning | 2026-12-15 | `results/bitbucket-atlassian-connect-express-2026-12-15.md` |
 | On Bitbucket, the app's check against the diff from Done to HEAD catches a wrong "Code as Done" | **7 of 8**, with 3 false alarms in 1493 file verdicts | 2026-12-15 | `docs/stages/STAGE_26-bitbucket-check-trace-diff.md` (script not kept) |
+| Done issues whose commit was reverted later are flagged, with the revert named (what CoordiBu misses) | **4 of 4** (Kafka 1 of 1 since 2021, Flink 3 of 3 since 2023) | 2026-12-17 | `results/kafka-reverts-2026-12-17.md`, `results/flink-reverts-2026-12-17.md` |
+| The same rules on another project, Apache Flink, not tuned for it | **8 of 24** issues by line, against 15 of 24 by file | 2026-12-17 | `results/flink-2026-12-17.md` |
 
 ## 1. Done work items: by line, not by file
 
@@ -25,10 +28,27 @@ counted. In all 46 the line-by-line trace through later patches agreed with blam
 KAFKA-14302: StoreChangelogReader, 2 of 43 written lines changed by `65566690ca` (lines 804 and 809);
 ProcessorStateManager, 2 of 28 by `5434bed22a`.
 
-Repeat: `node eval/measure-kafka.ts <kafka clone> --from 2026-08-13 --to 2026-10-28`.
+Repeat: `node eval/measure-kafka.ts <kafka clone> --from 2026-08-13 --to 2026-10-28`. The issue set depends on how
+deep the clone is: the 2026-12-13 run used a clone from 2026-07-01. Run again on 2026-12-17 at the same Kafka HEAD
+with a clone from 2021, it gives 47 issues: the same 9 flagged, with the same changed lines each, and one more issue,
+KAFKA-20691, whose commit is older than July and which nothing changed later.
 
-Does not show: that the 9 changes made the issues untrue. CoordiBu shows the commit and the line before and after;
-a person decides.
+Does not show by itself that the 9 changes made the issues untrue. CoordiBu shows the commit and the line before and
+after; a person decides.
+
+**What a person decided (2026-12-16).** All 9 warnings were real line changes. Read against what each issue promised,
+**1 of 9** changed it: KAFKA-20998 ("Add HA task assignor", Done 2026-10-01) wrote a round-robin placement of active
+tasks; 12 days later KAFKA-21194, another sub-task of the same parent KAFKA-20116, replaced it with the Sainte-Laguë
+method. It was planned work, but nothing on KAFKA-20998 says so: its description no longer matches the code, and only
+the lines show it. The other 8 were the same refactor continued, renames, a switch rewritten as a switch expression,
+OpenAPI annotations, a log prefix, and code moved to another method. The labels and their reasons are in
+[`review/kafka-9.md`](review/kafka-9.md), made by José with Claude as a second opinion (said in the file), and frozen
+before any comparison: `sha256sum eval/review/kafka-9.md` gives
+`6c6890b2855c37a5898c987a25970ac0a940fc32d91862d5787b0eb47750b468`.
+
+What it means: CoordiBu triages and a person decides. Had it reopened work items by itself, it would have been wrong 8
+times in 9; each of the 8 takes seconds to clear with **Still true**. Nine warnings are too few to state a precision
+for other projects.
 
 ## 2. Work in progress: clashes on the same lines
 
@@ -94,9 +114,46 @@ the Windows machine, the check). The 2 verdicts of the 1493 that say changed whe
 caught: a person reads the lines and marks "Still true". The STAGE_26 figures come from scripts kept on the Windows
 machine, not in `eval/`, so they cannot be repeated from the repository yet.
 
+## 6. What CoordiBu misses: reverted Done issues
+
+A revert undoes an issue's commit: a truth nobody has to judge. Of the commits whose subject starts with `Revert "`,
+that say which commit they revert and name an issue key, the issues still Done in Jira, reverted after their Done
+date, with exactly one commit up to Done and code in it: Kafka (since 2021-01-01) **1**, Flink (since 2023-01-01)
+**3**. CoordiBu flags all **4**, each with the revert among the commits it names. Most reverts are left out, and the
+reports say why: reverted before Done (29: the work was undone and landed again before the issue closed), not Done in
+Jira any more (10), not one commit up to Done (8), no .java/.scala code (4).
+
+Repeat: `node eval/measure-reverts.ts <clone> --project KAFKA --since 2021-01-01` (and `--project FLINK --since
+2023-01-01`), with a clone that deep.
+
+Does not show: a recall in general. Four cases is very few, and a revert removes every line, the easiest change to
+see. It shows that the clearest misses do not happen.
+
+## 7. Another project: Apache Flink
+
+The Kafka measurement on Apache Flink, with the same selection and the same rules, not tuned for Flink: of 24 FLINK
+issues resolved from 2026-08-13 to 2026-10-28 with one commit, 15 had a file changed after Done and **8** had one of
+their own lines changed once formatting, whitespace and comments are not counted. The same shape as Kafka (35 and 9 of
+46). The 8, with every changed line, are in [`review/flink-8.md`](review/flink-8.md) with an empty label table, for a
+person to label as the Kafka 9 were.
+
+Repeat: `node eval/measure-apache.ts <flink clone> --project FLINK --from 2026-08-13 --to 2026-10-28` (clone with
+`--shallow-since=2023-01-01`: one of the 24 issues has its commit in 2025).
+
+Does not show yet: how many of the 8 changed what the issue promised. Until a person labels them, nothing is said.
+
+## 8. Labelling changes that look harmless (in-sample)
+
+CoordiBu labels a changed block "probably harmless" when it only moved within the commit, only renamed identifiers,
+only changed a log message, or rewrote a Java switch in the other syntax (`core/src/likely.ts`). The label never
+changes the count: the lines are still changed, and a person still decides. On the 9 Kafka warnings it labels 13 of 95
+changed lines, folds none of the 9 issues, and does not label KAFKA-20998, the one a person found changed. On Flink's
+8 it labels 5 lines and folds none. The rules were written looking at these same 9, so this is in-sample: it shows the
+label does not hide the real case, not how often it is right elsewhere. Repeat: `node eval/measure-likely.ts`.
+
 ## Limits that apply to all
 
-- One open-source project, Kafka (Java and Scala), plus the sample repository and, for Bitbucket only, two
+- Two open-source projects, Kafka and Flink (Java and Scala), plus the sample repository and, for Bitbucket only, two
   Atlassian projects (JavaScript and Java). The noise rules know comments for
   C-like and `#`-comment languages by file extension; other files count every change.
 - GitHub lists at most 300 files when comparing two commits. The app then says only the first 300 were compared;

@@ -36,6 +36,8 @@ read). The MCP call itself still succeeds, so read `ok`, not only whether the ca
 2. **When you pick up a work item** that follows earlier work, call `work-item-code-check` on the earlier items to
    see whether their code is still as they left it.
 3. **When a person asks what is out of date**, call `stale-work-items` and report it by commit, newest first.
+   Work items under `probablyHarmless` are still stale: every changed line looks like a move, a rename or a log text,
+   but a person has not read them. Report them apart, as probably harmless, never as unchanged.
 4. **When you take a work item**, call `read-handovers` and read them before you start: they say what was done, what
    is left and what is blocked.
 5. **Before you open or push a pull request** for a work item, call `open-work-clashes`. If other open work changes
@@ -43,6 +45,8 @@ read). The MCP call itself still succeeds, so read `ok`, not only whether the ca
    If GitHub says your work has a merge conflict with the default branch or its checks fail, fix that first.
    If it says your work changes lines a Done work item wrote (`doneWorkChanged`), read that work item: your change
    may undo what it did. Tell the person which work item and lines before you merge.
+   If `doneWorkNotChecked` is not empty, some Done work was not checked: never tell the person the change is
+   safe for Done work; say what was not checked.
    Name your branch or pull request title with the work item key (`DEMO-5-north-tax`, `DEMO-5: ...`): that is how
    CoordiBu finds it.
 6. **When you stop**, finished or not, call `leave-handover` with what you did, what is left and what is blocked, and

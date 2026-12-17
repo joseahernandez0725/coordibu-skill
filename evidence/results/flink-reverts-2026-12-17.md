@@ -1,0 +1,55 @@
+# FLINK: Done issues whose commit was reverted, measured 2026-12-17
+
+- FLINK HEAD: `11f4089a796a250746e1e00a8402ddf50a0a8856` (2026-12-16T14:48:10-08:00)
+- Reverts: commits since 2023-01-01 whose subject starts with `Revert "`, that say which commit they revert and name a
+  FLINK key: **48**, for 35 issues
+- Script: `node eval/measure-reverts.ts <clone> --project FLINK --since 2023-01-01` (core's `staleFile`)
+
+| Issues | Count |
+|---|---:|
+| **reverted after Done, still Done, one commit up to Done, with code** | **3** |
+| of those, flagged by CoordiBu with the revert among the commits it names | **3 of 3** |
+| flagged, but only by other commits | 0 |
+| missed (no line counted as changed) | 0 |
+| left out: not Done in Jira now (reopened, or never done) | 5 |
+| left out: reverted before Done (the app takes commits up to Done) | 18 |
+| left out: not exactly one commit up to Done, or it is not the reverted one | 7 |
+| left out: no .java/.scala line outside /test/ | 2 |
+
+| Issue | Status | Done | Reverted | Relanded | CoordiBu | Lines changed / written |
+|---|---|---|---|---|---|---|
+| [FLINK-38770](https://issues.apache.org/jira/browse/FLINK-38770) pipeline.jobvertex-parallelism-overrides ignored for jobs submitted as a StreamGraph | Reopened |  | [c1ca680bc8](https://github.com/apache/flink/commit/c1ca680bc831cedef8c758b4f9dff6fdc3425772) 2026-12-11 | no | not Done now |  |
+| [FLINK-41442](https://issues.apache.org/jira/browse/FLINK-41442) Unaligned checkpoint trigger overtakes queued AddSplitEvent, splits lost on restore | Open |  | [135682e024](https://github.com/apache/flink/commit/135682e024d06650c9d36d67f1088edc254f1758) 2026-11-30 | no | not Done now |  |
+| [FLINK-39977](https://issues.apache.org/jira/browse/FLINK-39977) Recovery of merged channel state in Unified File Merging Framework | Resolved | 2026-09-06 | [aff06f8670](https://github.com/apache/flink/commit/aff06f86705abbe70723a28e336dd8d6d8fecd93) 2026-09-04 | no | reverted before Done |  |
+| [FLINK-39900](https://issues.apache.org/jira/browse/FLINK-39900) Support configuring the number of threads used in ForStStateDataTransfer | Closed | 2026-08-06 | [bb8599fa78](https://github.com/apache/flink/commit/bb8599fa780a157085f972fdfc58fa6cba80e8a4) 2026-08-01 | no | reverted before Done |  |
+| [FLINK-40208](https://issues.apache.org/jira/browse/FLINK-40208) Support adding jobConfiguration keys of choice to logging MDC | Closed | 2026-07-31 | [755671fd2b](https://github.com/apache/flink/commit/755671fd2baecabef0349de48aa7d80dbdc46362) 2026-07-30 | no | reverted before Done |  |
+| [FLINK-40228](https://issues.apache.org/jira/browse/FLINK-40228) Bump frontend-maven-plugin to 2.0.1 | Resolved | 2026-07-24 | [e64a5d538d](https://github.com/apache/flink/commit/e64a5d538d1c12097f545e75aa6a4553d2f09a8c) 2026-07-25 | no | no code file | 0 / 0 |
+| [FLINK-38928](https://issues.apache.org/jira/browse/FLINK-38928) Implement an operator for handling DO ERROR/NOTHING | Closed | 2026-02-26 | [1779d20a28](https://github.com/apache/flink/commit/1779d20a28f5d43410138314fe3292d0e64f3148) 2026-02-12 | no | reverted before Done |  |
+| [FLINK-37158](https://issues.apache.org/jira/browse/FLINK-37158) Introduce ForSt to existing ITCases | Closed | 2025-03-12 | [0d0c185c7c](https://github.com/apache/flink/commit/0d0c185c7c29bef472c3755a4e395748dec5eaec) 2025-03-13 | yes | flagged by the revert | 2 / 2 |
+| [FLINK-36585](https://issues.apache.org/jira/browse/FLINK-36585) The SplitFetcherManager.close() can chain the futures in a tight loop. | Resolved | 2025-02-28 | [77b03d94ab](https://github.com/apache/flink/commit/77b03d94ab3857f80379ce6a6d10c142bddf72e5) 2025-02-24 | no | reverted before Done |  |
+| [FLINK-36652](https://issues.apache.org/jira/browse/FLINK-36652) Upgrade Apache ORC to 1.9.4 | Reopened |  | [9ba5afc260](https://github.com/apache/flink/commit/9ba5afc26057672fd0491bb3f3e50a55ce1c32b1) 2025-01-21 | no | not Done now |  |
+| [FLINK-35154](https://issues.apache.org/jira/browse/FLINK-35154) Javadoc aggregate fails | Closed | 2026-04-02 | [18c8fa2c92](https://github.com/apache/flink/commit/18c8fa2c92bf926a285e8a4889583533f0749270) 2024-08-05 | no | reverted before Done |  |
+| [FLINK-33211](https://issues.apache.org/jira/browse/FLINK-33211) Implement table lineage graph | Closed | 2024-08-11 | [0b60bba671](https://github.com/apache/flink/commit/0b60bba6715991d3bc9332956ca6abfef983ca79) 2024-07-03 | no | reverted before Done |  |
+| [FLINK-35189](https://issues.apache.org/jira/browse/FLINK-35189) Introduce test-filesystem Catalog based on FileSystem Connector to support materialized table | Resolved | 2024-04-26 | [e9eabb16f2](https://github.com/apache/flink/commit/e9eabb16f2ce85f2d039b8c0e94d2a47b199e444) 2024-06-26 | no | not one commit up to Done |  |
+| [FLINK-33668](https://issues.apache.org/jira/browse/FLINK-33668) Decoupling Shuffle network memory and job topology | Closed | 2024-03-08 | [67d23fc45b](https://github.com/apache/flink/commit/67d23fc45be45c02341a9cbd7dddea18ba40bca2) 2024-06-24 | no | not one commit up to Done |  |
+| [FLINK-34123](https://issues.apache.org/jira/browse/FLINK-34123) Introduce built-in serialization support for Map and List | Resolved | 2025-01-14 | [894feed5f3](https://github.com/apache/flink/commit/894feed5f3eb4fb38c53001a7cc8727d7fe46bb5) 2024-06-12 | no | reverted before Done |  |
+| [FLINK-35068](https://issues.apache.org/jira/browse/FLINK-35068) Introduce built-in serialization support for Set | Resolved | 2025-01-14 | [65f0b4002c](https://github.com/apache/flink/commit/65f0b4002c85122b226ab640d8c6d959b7e1fb7a) 2024-06-12 | no | reverted before Done |  |
+| [FLINK-34954](https://issues.apache.org/jira/browse/FLINK-34954) Kryo input implementation NoFetchingInput fails to handle zero length bytes | Resolved | 2024-04-19 | [46db926416](https://github.com/apache/flink/commit/46db92641602313c4f5c1390807222c344880e2d) 2024-05-22 | no | flagged by the revert | 1 / 2 |
+| [FLINK-34194](https://issues.apache.org/jira/browse/FLINK-34194) Upgrade Flink CI Docker container to Ubuntu 22.04 | Closed | 2024-11-28 | [676a1995c2](https://github.com/apache/flink/commit/676a1995c2b20e2ffc20c0b9b99d14656878d3bf) 2024-03-19 | no | reverted before Done |  |
+| [FLINK-33532](https://issues.apache.org/jira/browse/FLINK-33532) Move the serialization of ShuffleDescriptorGroup out of the RPC main thread | Closed | 2023-11-16 | [7a709bf323](https://github.com/apache/flink/commit/7a709bf323c1cce3440887fe937311bae119aab0) 2024-03-06 | no | not one commit up to Done |  |
+| [FLINK-29788](https://issues.apache.org/jira/browse/FLINK-29788) StatefulJobWBroadcastStateMigrationITCase failed in native savepoints | Closed | 2022-10-31 | [d03629da2f](https://github.com/apache/flink/commit/d03629da2fb370ff74cec775006fe92ea9f068b0) 2024-02-22 | no | not one commit up to Done |  |
+| [FLINK-26165](https://issues.apache.org/jira/browse/FLINK-26165) SavepointFormatITCase fails on azure | Resolved | 2022-02-17 | [49d2dafcc8](https://github.com/apache/flink/commit/49d2dafcc83ab3cf50637ad8857f4d9d0a49b67c) 2024-02-22 | no | not one commit up to Done |  |
+| [FLINK-33973](https://issues.apache.org/jira/browse/FLINK-33973) Add new interfaces for SinkV2 to synchronize the API with the SourceV2 API | Closed | 2024-01-12 | [f0b28bf47a](https://github.com/apache/flink/commit/f0b28bf47a31a7403d90da8d43cfbec2bc6c4869) 2024-01-12 | yes | flagged by the revert | 238 / 650 |
+| [FLINK-34000](https://issues.apache.org/jira/browse/FLINK-34000) Implement restore tests for IncrementalGroupAggregate node | Closed | 2024-02-13 | [e27a4cbc74](https://github.com/apache/flink/commit/e27a4cbc74beba7dff8a408dcff38d816ff70457) 2024-01-09 | no | reverted before Done |  |
+| [FLINK-25857](https://issues.apache.org/jira/browse/FLINK-25857) Add committer metrics to track the status of committables | Resolved | 2023-12-12 | [55d3a39fd4](https://github.com/apache/flink/commit/55d3a39fd47659fafd54be3498c94504005bf5eb) 2023-12-12 | no | reverted before Done |  |
+| [FLINK-33568](https://issues.apache.org/jira/browse/FLINK-33568) SinkV2MetricsITCase.testCommitterMetrics fails with NullPointerException | Resolved | 2023-11-20 | [dddbeafab2](https://github.com/apache/flink/commit/dddbeafab2c2157d60bb4fd87c7bef15ee8f11dd) 2023-12-12 | no | no code file | 0 / 0 |
+| [FLINK-33470](https://issues.apache.org/jira/browse/FLINK-33470) Implement restore tests for Join node | Closed | 2023-12-12 | [026bd4be9b](https://github.com/apache/flink/commit/026bd4be9bafce86ced42d2a07e8b8820f7e6d9d) 2023-12-04 | no | reverted before Done |  |
+| [FLINK-32878](https://issues.apache.org/jira/browse/FLINK-32878) Add entropy to gcs path for better scalability | Closed | 2023-12-01 | [87d7b4abd0](https://github.com/apache/flink/commit/87d7b4abd0a1ec92433603c83401cc8ad00fd500) 2023-12-01 | no | reverted before Done |  |
+| [FLINK-33064](https://issues.apache.org/jira/browse/FLINK-33064) Improve the error message when the lookup source is used as the scan source | Reopened |  | [51e5ce6f4b](https://github.com/apache/flink/commit/51e5ce6f4b9c889e7e253b3b8eba3ca8ee6af4e8) 2023-09-26 | no | not Done now |  |
+| [FLINK-32223](https://issues.apache.org/jira/browse/FLINK-32223) Add Hive delegation token support | Closed | 2023-09-29 | [8386ef57ca](https://github.com/apache/flink/commit/8386ef57ca5667588d0db0f19a335ef4c30094a7) 2023-08-01 | no | reverted before Done |  |
+| [FLINK-32327](https://issues.apache.org/jira/browse/FLINK-32327) Python Kafka connector runs into strange NullPointerException | Closed | 2023-07-04 | [9b8a01cdff](https://github.com/apache/flink/commit/9b8a01cdffde5c2c3022952d6519d047c508c5e8) 2023-07-06 | no | not one commit up to Done |  |
+| [FLINK-32257](https://issues.apache.org/jira/browse/FLINK-32257) Add ARRAY_MAX support in SQL & Table API | Closed | 2023-06-30 | [5ad86c2f01](https://github.com/apache/flink/commit/5ad86c2f01bea141ca76250ae4035d4e6403c8ea) 2023-06-29 | no | reverted before Done |  |
+| [FLINK-32123](https://issues.apache.org/jira/browse/FLINK-32123) Avro Confluent Schema Registry nightly end-to-end test failed due to timeout | Closed | 2023-05-20 | [f32052a123](https://github.com/apache/flink/commit/f32052a12309cfe38f66344cf6d4ab39717e44c8) 2023-05-21 | no | reverted before Done |  |
+| [FLINK-30513](https://issues.apache.org/jira/browse/FLINK-30513) HA storage dir leaks on cluster termination | Open |  | [593cc139ab](https://github.com/apache/flink/commit/593cc139ab30bb81ab38d94b7b697d00eaaecada) 2023-03-10 | no | not Done now |  |
+| [FLINK-19699](https://issues.apache.org/jira/browse/FLINK-19699) PrometheusReporterEndToEndITCase crashes with exit code 143 | Closed | 2020-11-10 | [5f5abb6918](https://github.com/apache/flink/commit/5f5abb69187524de9a2d0e1f6380bed3d69e3fa1) 2023-01-30 | no | not one commit up to Done |  |
+| [FLINK-30166](https://issues.apache.org/jira/browse/FLINK-30166) Refactor tests that use the deprecated StreamingFileSink instead of FileSink | Resolved | 2026-07-04 | [974f884021](https://github.com/apache/flink/commit/974f884021ea0587ffa029b997a76487e9911a36) 2023-01-09 | no | reverted before Done |  |
